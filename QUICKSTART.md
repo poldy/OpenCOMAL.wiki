@@ -1,5 +1,7 @@
 # OpenComal Quick Start Tutorial
 
+(Tá [[leagan Gaeilge|TÚSTAPAIDH]] den leathanach seo ar fáil.)
+
 I am: Jos Visser <josv@osp.nl>  
 Date: Sun Sep  8 10:17:20 CEST 2002
 
