@@ -7,7 +7,7 @@ Date: Sun Sep  8 10:17:20 CEST 2002
 
 1. If you are lucky, you have picked up a distribution with the 
    opencomal binaries compiled and ready to run. If not, first
-   consult [BUILD.md](BUILD.md) on how to compile OpenComal. Then, after
+   consult [[BUILD]] on how to compile OpenComal. Then, after
    compiling, return here.
 
 1. OpenComal uses the Latin-9 character encoding internally, but
