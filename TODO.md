@@ -12,4 +12,4 @@ But, what about:
 - [ ] Heavily recursive Comal programs mess up the interpreter a bit. Maybe it's a good idea to rewrite a bit of the cental interpreter to not recurse into itself too much. Or keep track of the stack size and pose a limit on the heap size the interpreter can allocate.
 - [ ] Common COMAL test suite
 - [ ] "STANDARD" module
-- [ ] Migrate most docs to a Wiki?
+- [x] Migrate most docs to a Wiki?
