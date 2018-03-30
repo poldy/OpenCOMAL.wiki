@@ -1,17 +1,14 @@
-# OpenComal Documentation
-
 Version:	0.2.7-pre1  
-I am:		Jos Visser <josv@osp.nl>  
 Date: 		Sat Jan  4 11:50:09 CET 2003
 
-## ALSO SEE
+# ALSO SEE
 - whitepaper1.txt for information on STATIC and MODULES
 
-## TODO
+# TODO
 - Document the array rvalue stuff that changed in 0.2.5-pre3
 - Document CHDIR, MKDIR, RMDIR, and INKEY$
 
-## Intro Info
+# Intro Info
 
 This documentation file describes OpenComal. OpenComal is an 
 implementation of the Comal language. The OpenComal sources are covered 
@@ -41,7 +38,7 @@ Jos Visser
 <josv@osp.nl>  
 http://www.josvisser.nl/opencomal
 
-## What is Comal
+# What is Comal
 
 In the early history of micro computing, resources (CPU, memory,
 disk) were scarce, slow and expensive. Micro computers were
@@ -75,7 +72,7 @@ should support structured programming concepts like PROCedures,
 FUNCtions and GOTO-less loops. The first Comal (COMmon
 Algorithmic Language) interpreter was born.
 
-## Commercially available Comal
+# Commercially available Comal
 
 Comal has been available on a number of popular micro computers
 and/or operating systems. A short, and surely non-exhaustive,
@@ -88,7 +85,7 @@ list follows:
 | Commodore 64	| Comal cartridge, by UniComal	|
 | BBC Micro	| Comal ROM, by AcornSoft	|
 
-## OpenComal
+# OpenComal
 
 In 1992 I went on an unplanned sabbatical of four months or so. With all
 this extra time on my hands, I decided to create a free Comal
@@ -121,9 +118,9 @@ Apart from the interpreter (opencomal), a run-time only unit is
 provided (opencomalrun) which contains all the code nescessary to load
 and execute a SAVEd OpenComal program.
 
-## (Open)Comal concepts
+# (Open)Comal concepts
 
-### Program
+## Program
 
 A Comal program consists of a number of Comal program lines.
 Each program line contains a line number, an optional Comal
@@ -146,7 +143,7 @@ with ENDLOOP, IMPORT not from within a PROC or FUNC, RETURN
 <exp> within a PROC).  Only correct programs can be RUN.
 
 
-### Variables
+## Variables
 
 Comal supports three types of variables:
 
@@ -179,13 +176,13 @@ The value ranges of each type depends on the C compiler OpenComal
 has been compiled with. See the system specific documentation file for 
 more information on this.
 
-### Assisted entry
+## Assisted entry
 
 Comal allows a lot of flexibility in entering Comal
 statements. = may be input for :=, # for FILE and cosmetic
 keywords like DO, THEN, OF etc. need not be input at all.
 
-### Escape
+## Escape
 
 The execution of OpenComal programs, INPUT and the LIST command
 can be interrupted with an escape. What the escape key is
@@ -196,9 +193,9 @@ Ctrl-C).
 Processing of the escape key while running a program can be
 modified with the TRAP ESC statement.
 
-## OpenComal keywords and tokens
+# OpenComal keywords and tokens
 
-### Operators
+## Operators
 
 Comal operators are used to combine two values to form a new
 one according to the operator's definition.
@@ -247,7 +244,7 @@ Used on strings and numerics, returns numeric (False=0, True= not 0)
 | x>=y		| x greater then or equal to y	|
 | x<>y		| x not equal to y	|
 
-### Assignment operators
+## Assignment operators
 
 The three Comal assignment operators assign a value to a
 variable (possibly a member of an array).
@@ -273,7 +270,7 @@ separated by a semicolon.
 If the target of the assignment is an array then all elements of
 the array are assigned the same value:
 
-#### Example
+### Example
 
 ```monobasic
 a:=7
@@ -289,7 +286,7 @@ DIM a(8)
 a=99
 ```
 			
-### OpenComal built-in Functions
+## OpenComal built-in Functions
 
 *General syntax*: `<func>(<exp>)`
 
@@ -367,14 +364,14 @@ Takes no argument, returns string:
 
 An overview of all OpenComal keywords:
 	
-### APPEND
+## APPEND
 
 Modifier of OPEN to indicate that the sequential file is open
 for WRITE and data should be appended to the file.
 
 See OPEN.
 
-### AUTO
+## AUTO
 
 Command facilitate the input of program lines:
 
@@ -384,11 +381,11 @@ The AUTO command generates line numbers as is specified by
 `<start>` and `<increment>`. The program lines can immediately be
 input.
 
-### CASE
+## CASE
 
 This OpenComal program structure indicates an n-way selection:
 
-#### General syntax
+### General syntax
 
 ```monobasic
 CASE <exp> OF
@@ -415,7 +412,7 @@ statements after that WHEN are executed, after which control is
 passed to the statement after the ENDCASE. An OTHERWISE need
 not be present.
 
-#### Example
+### Example
 
 ```monobasic
  10 FOR f:=1 TO 10 DO
@@ -437,7 +434,7 @@ not be present.
 170 ENDFOR
 ```
 
-### CLOSE
+## CLOSE
 
 CLOSE is used to close open files.
 
@@ -445,21 +442,21 @@ CLOSE is used to close open files.
 
 CLOSE with no parameters closes all open FILEs.
 
-#### Example
+### Example
 
 ```monobasic
 CLOSE
 CLOSE FILE 1,5,infile#
 ```			
 			
-### CLOSED
+## CLOSED
 
 CLOSED is a modifying keyword to specify that PROCedures and
 FUNCtions have their own variable pool.
 
 See PROC.
 
-### CON
+## CON
 
 With the CON command an interrupted program (STOP, escape or
 error) can continue it's processing at the interrupted line. In
@@ -472,7 +469,7 @@ inhibit continuation.
 
 *General syntax*: `CON`
 
-### CURSOR
+## CURSOR
 
 With the CURSOR statement the video output cursor can be
 positioned somewhere on the output medium.
@@ -482,7 +479,7 @@ positioned somewhere on the output medium.
 The CURSOR statement is executed by the system dependent part of
 OpenComal. Its behaviour is not defined by OpenComal.
 
-### DATA
+## DATA
 
 With the DATA statement a fixed list of constant or variable
 expressions can be specified for subsequent READ actions.
@@ -502,7 +499,7 @@ RESTORE for more information.
 
 OpenComal allows variable and constant expressions as DATA values.
 
-#### Example
+### Example
 
 ```monobasic
 10 b:=7 
@@ -514,22 +511,22 @@ OpenComal allows variable and constant expressions as DATA values.
 70 DATA 1,2,b+8,"Jos Visser"
 ```
 
-### DELAY
+## DELAY
 
 Suspend process execution for an interval measured in seconds.
 
 *General Syntax*: `DELAY <seconds>`
 
-### DELETE
+## DELETE
 
 Synonym for DEL.
 
-### DEL
+## DEL
 
 The DEL keyword is used to delete program lines (DEL command)
 and to delete external files (DEL statement).
 
-#### General Syntax
+### General Syntax
 
 ```monobasic
 DEL <stringexp>
@@ -548,11 +545,11 @@ A DEL line range can be specified like this:
 Specifying no line range defaults to the whole program (line
 1-MAXINT).  However, this is not allowed with DEL.
 		
-### DIM
+## DIM
 
 The DIM statement is used to define arrays and string lengths.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 DIM <stringvar> OF <exp>, ...
@@ -566,7 +563,7 @@ string to it's given maximum length.
 When dimensioning an array an upper bound to it's dimension must
 be specified. If no lower bound is specified it defaults to 1.
 
-#### Example
+### Example
 
 ```monobasic
 DIM a$ OF 4, b$ OF 6
@@ -574,12 +571,12 @@ DIM matrix(8,9), reeks(-100:100)
 DIM naam$(2:6,-1:1) OF 56
 ````
 			
-### DIR and DIR$
+## DIR and DIR$
 
 The DIR statement can be used to obtain a directory listing. The DIR$
 string function yields the present working directory.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 DIR [<stringexp>]
@@ -590,7 +587,7 @@ The exact output of DIR depends on the platform specific implementation.
 For instance under Linux, the DIR statement calls the external "ls"
 command so the output resembles an "ls -l" display.
 
-#### Example
+### Example
 
 ```monobasic
 DIR "*.cml"
@@ -598,21 +595,21 @@ DIR
 PRINT DIR$
 ```
 
-### DO
+## DO
 
 DO is an auxilliary keyword used with WHILE. See WHILE.
 
-### DOWNTO
+## DOWNTO
 
 DOWNTO is used to specify a FOR loop with a decreasing counter
 value.  See FOR.
 
-### DYNAMIC
+## DYNAMIC
 
 The DYNAMIC keyword is used to specify that an EXTERNAL PROC or
 FUNC should be reloaded at every call. See PROC.
 
-### EDIT
+## EDIT
 
 The EDIT command is used to edit a range of existing program
 lines.
@@ -623,16 +620,16 @@ The EDIT line range specification adheres to the previously
 explained DEL line range semantics. EDIT without a line range
 specification offers every line in the program for editing.
 
-### ELIF
+## ELIF
 
 ELIF is used in constructing a multi-way IF. See IF.
 
-### ELSE
+## ELSE
 
 The ELSE keywords specifies the start of the alternative
 statement section in a multi line IF. See IF.
 
-### END
+## END
 
 The END statements halts all program execution and returns
 control to the interpreter's command loop. The program can not
@@ -641,41 +638,41 @@ be CONtinued after an END.
 When executing in command mode, the END command clears the program run
 environment.
 
-### ENDCASE
+## ENDCASE
 
 Specifies the end of an n-way selection CASE statement. See
 CASE.
 
-### ENDFOR
+## ENDFOR
 
 Specifies the end of a multi-line FOR loop. See FOR.
 
-### NEXT
+## NEXT
 
 Synonym for ENDFOR.
 
-### ENDFUNC
+## ENDFUNC
 
 Specifies the end of a FUNCtion definition. See FUNC.
 
-### ENDIF
+## ENDIF
 
 Specifies the END of a multi-line IF construct. See IF.
 
-### ENDLOOP
+## ENDLOOP
 
 Specifies the end of a LOOP-ENDLOOP construct. See LOOP.
 
-### ENDPROC
+## ENDPROC
 
 Specifies the end of a PROCedure definition. See PROC.
 
-### ENDTRAP
+## ENDTRAP
 
 Specifies the end of an error trapping TRAP/HANDLER/ENDTRAP
 construct.  See TRAP.
 
-### ENTER
+## ENTER
 
 The ENTER command is used to input program lines from a file.
 
@@ -686,13 +683,13 @@ the program as if the program lines has been entered from the
 keyboard. The file can only contain program lines and no direct
 statements or commands.
 
-### ENDWHILE
+## ENDWHILE
 
 Specifies the end of a multi-line WHILE loop. See WHILE.
 
-### ENV
+## ENV
 
-#### General syntax
+### General syntax
 
 ```monobasic
 ENV 
@@ -710,18 +707,18 @@ Each environment has a name. An environment is automatically
 created upon first activation of it. Using ENV without a name
 argument provides a list of the environments in existence.
 
-### EXEC
+## EXEC
 
 The EXEC statement is included for compatibility with older
 Comal versions. It can prelude procedure call statements. See
 Procedure Call.
 
-### EXIT
+## EXIT
 
 The EXIT statement is used to exit from the nearest enclosing
 LOOP/ENDLOOP. See LOOP.
 
-### EXTERNAL
+## EXTERNAL
 
 The EXTERNAL keyword is used to specify that a PROCedure or
 FUNCtion definition is not included in the program but that it
@@ -730,18 +727,18 @@ SAVEd.
 
 See PROC.
 
-### FILE
+## FILE
 
 The FILE keyword is used with OPEN, READ, WRITE, PRINT, INPUT
 and CLOSE to specify the file number and optionally the random
 file record number a certain statement is to act on.
 
-### FOR
+## FOR
 
 The FOR statement specifies a loop that is iterated a fixed
 number of times under the control of a FOR (or index) variable.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 FOR <lval>:=<exp> TO|DOWNTO <exp> [STEP <exp>] DO
@@ -771,7 +768,7 @@ program structure statement): `FOR f:=-1 to 1 DO PRINT f`
 		
 No ENDFOR need be present in the short form.
 
-#### Examples
+### Examples
 
 ```monobasic
 FOR a(9):=10 DOWNTO 0 STEP 2 PRINT a(9)
@@ -783,13 +780,13 @@ ENDFOR
 FOR i:=i^2 TO i^3 STEP i DO PRINT i
 ```
 		
-### FUNC
+## FUNC
 
 Specifies the start of a FUNCtion definition. 
 
 See PROC.
 
-### IMPORT
+## IMPORT
 
 The IMPORT statement imports variables into a CLOSED
 environment.
@@ -819,7 +816,7 @@ the most nested enclosing CLOSED PROC or FUNC.
 
 () must be used to import an array.
 
-#### Examples
+### Examples
 
 ```monobasic
 IMPORT aap:a, b(), c$
@@ -827,21 +824,21 @@ IMPORT _program: tabel()
 IMPORT any_var$, bny_var$
 ```
 
-### GLOBAL
+## GLOBAL
 
 Synonym for IMPORT.
 
-### HANDLER
+## HANDLER
 
 Specifies the start of the error handling statements of a
 TRAP/HANDLER/ENDTRAP structure. See TRAP.
 
-### IF
+## IF
 
 The IF statement is used to selectively execute OpenComal
 statements according to the truth value of an expression.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 IF <exp> THEN <simplestat>
@@ -872,7 +869,7 @@ statements are executed.
 No ELIF or ELSE need be present in the long form IF. If an ELSE
 clause is present it may not be followed by an ELIF.
 
-#### Example
+### Example
 
 ```monobasic
 IF a=b THEN PRINT "eql"
@@ -896,12 +893,12 @@ ELSE
 ENDIF
 ```
 
-### INPUT
+## INPUT
 
 With the INPUT statement data is read from a file or from the
 keyboard and assigned to program variables.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 INPUT FILE <exp>[,<exp>]: <lvallist>
@@ -931,7 +928,7 @@ it is after the reply. If it is a semicolon, spaces are printed to
 the next zone (one space by default if ZONE is not specified),
 then the cursor remains at that position.
 
-#### Example
+### Example
 
 ```monobasic
 INPUT "Enter your choice :":c
@@ -940,11 +937,11 @@ INPUT name,number
 INPUT AT 5,2,10: "Post Code: ": post'code$
 ```
 
-### LIST
+## LIST
 
 The LIST command is used to list program lines.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 LIST <linerange>[,<filename>]
@@ -963,7 +960,7 @@ temporarily halted after a screenful of data. On Linux, `<space>` and
 `<return>` continue the listing (for another page or just one line),
 whereas Ctrl-C and 'q' terminate the listing.
 
-#### Example
+### Example
 
 ```monobasic
 LIST
@@ -973,7 +970,7 @@ LIST 100-200,"aap"
 LIST print_proc,"file"
 ```
 
-### LOCAL
+## LOCAL
 
 The LOCAL statement introduces variables and arrays that are
 local to the current environment even though that environment is
@@ -991,19 +988,19 @@ affected.
 
 LOCAL can contain DIM-like definitions of strings and arrays.
 
-#### Example
+### Example
 
 ```monobasic
 LOCAL keuze#, a$ OF 20, matrix(20,20)
 LOCAL name$(10) OF 40
 ```
 
-### LOAD
+## LOAD
 
 The LOAD command is used to replace the program in memory with a
 previously SAVEd program.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 LOAD "filename"
@@ -1013,12 +1010,12 @@ LOAD
 If no filename is given the filename last LOADed or SAVEd is
 used.
 
-### LOOP
+## LOOP
 
 The LOOP keyword signifies the beginning of a LOOP/ENDLOOP
 iteration of OpenComal statements.
 
-#### Syntax
+### Syntax
 
 ```monobasic
 LOOP
@@ -1040,24 +1037,24 @@ EXIT transfers control to the statement after the ENDLOOP of the
 nearest enclosing LOOP. EXIT itself may be nested inside other
 IF's, REPEAT's, WHILE's etc.
 
-### NAME
+## NAME
 
 The NAME keyword is used to specify pass-by-name parameter
 passing. See PROC.
 
-### NEW
+## NEW
 
 The NEW command removes the current program from memory.
 
-### NULL
+## NULL
 
 Does nothing.
 
-### OF
+## OF
 
 OF is used as a cosmetic keyword with CASE.
 
-### OPEN
+## OPEN
 
 With the OPEN statement external files can be opened for
 subsequent processing.
@@ -1135,14 +1132,14 @@ with the underlying machine implementation. I am working on a
 different (structured) approach towards working with files in
 OpenComal.
 
-#### Example
+### Example
 
 ```monobasic
 OPEN FILE 1,"aap",READ
 OPEN FILE 2,filename$,RANDOM 40 READ ONLY
 ```
 
-### OS, PASS
+## OS, PASS
 
 With the OS statement the programmer can send commands to the
 host operating system. PASS is an alias for OS (from UniComal?)
@@ -1154,7 +1151,7 @@ to the operating system. On DOS/Windows systems providing an empty
 string spawns an operating system subshell (if you can call COMMAND.COM
 or CMD.EXE a "shell", that is :-)
 
-#### Example
+### Example
 
 ```monobasic
 OS "dir >dir.dir"
@@ -1162,24 +1159,24 @@ OS "format "+disk$+":"
 OS "Z EOD"
 ```
 
-### OTHERWISE
+## OTHERWISE
 
 The OTHERWISE clause is used to specify the start of the OpenComal
 program lines that should be executed if no WHEN-clause of a
 CASE statement can be activated. See CASE.
 
-### PAGE
+## PAGE
 
 The PAGE statement usually clears the screen. However, because
 PAGE is entirely executed by the system dependent module no
 exact definition can be given.
 
-### PRINT
+## PRINT
 
 With the PRINT statement data can be printed on the output
 screen or to an external file.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 PRINT FILE <exp>[,<exp>]:<exp list>
@@ -1206,7 +1203,7 @@ between PRINT FILE and WRITE FILE is that WRITE FILE uses
 binary format and PRINT FILE uses text format. Also, WRITE FILE can
 write variables (incl. arrays) and PRINT FILE writes expressions.
 
-#### Example
+### Example
 
 ```monobasic
 PRINT "Output value = ";oval;" Kbytes"
@@ -1215,12 +1212,12 @@ PRINT FILE 4,recno: name$,number,78
 PRINT AT 9,1: USING "$###.##": amount
 ```
 
-### PROC (and FUNC)
+## PROC (and FUNC)
 
 Comal fully supports named procedures and functions that can
 take parameters.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 PROC <id>[(<parlist>)] [CLOSED] [[DYNAMIC] EXTERNAL <stringexp>]]
@@ -1436,20 +1433,20 @@ calls a static external routine, the program code of the static
 routine is removed from memory upon removal of the calling
 dynamic external.
 
-### QUIT, BYE
+## QUIT, BYE
 
 The QUIT command ends the OpenComal interpreter. Control is
 usually passed to the calling environment. BYE is an alias for
 QUIT (from Common COMAL).
 
-### RANDOM
+## RANDOM
 
 The RANDOM keyword is used to specify that the file to be OPENed
 is to be treated as a random record file. File actions (WRITE,
 READ etc.) must specify which record number in the file is to be
 processed. See OPEN.
 
-### RANDOMIZE
+## RANDOMIZE
 
 Randomizes the random number generator.
 
@@ -1464,14 +1461,14 @@ series of random numbers to be generated, The series of numbers
 will be the same each time that specific seed is used. This is
 helpful while testing a program that uses random numbers.
 
-#### Example
+### Example
 
 ```monobasic
 RANDOMIZE
 RANDOMIZE num
 ```
 
-### READ
+## READ
 
 lines or from external files.
 
@@ -1487,7 +1484,7 @@ optionally the specified record. If the variable in the variable
 list is an array then READ FILE reads as many elements from the
 file as there are elements in the array.
 
-#### Example
+### Example
 
 ```monobasic
 READ name$,wpl$,salary,age#
@@ -1498,16 +1495,16 @@ The READ ONLY clause is used to specify that the random record
 file to be opened is opened for READ only (sounds logical). See
 OPEN.
 
-### REF
+## REF
 
 The REF keyword is used to specify pass-by-reference parameter
 passing.  See PROC.
 
-### RENUMBER
+## RENUMBER
 
 Synonym for RENUM.
 
-### RENUM
+## RENUM
 
 The RENUM command is used to renumber program lines.
 
@@ -1515,7 +1512,7 @@ The RENUM command is used to renumber program lines.
 
 If no start or increment is used, they default to 10.
 
-#### Example
+### Example
 
 ```monobasic
 RENUM 100,20
@@ -1523,13 +1520,13 @@ RENUM ,100
 RENUM
 ```
 
-### REPEAT
+## REPEAT
 
 REPEAT signifies the beginning of a REPEAT/UNTIL loop: an
 interation of OpenComal statements with a test at the end of the
 iteration.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 REPEAT
@@ -1543,7 +1540,7 @@ long as the `<exp>` is FALSE. If the `<exp>` evaluates to TRUE at
 the execution of the UNTIL, control is transferred to the
 statement after the UNTIL.
 
-#### Example
+### Example
 
 ```monobasic
 REPEAT
@@ -1551,7 +1548,7 @@ REPEAT
 UNTIL a<>0
 ```
 
-### REPORT
+## REPORT
 
 REPORT causes an error (optionally you can specify what error
 number to generate).
@@ -1564,19 +1561,19 @@ handler. If REPORT is issued while not in a handler section,
 the error is reported to the system. REPORT is very system
 dependent.
 
-#### Example
+### Example
 
 ```monobasic
 REPORT
 REPORT 256
 ```
 
-### RESTORE
+## RESTORE
 
 The RESTORE statement moves the current DATA pointer to a
 different location.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 RESTORE
@@ -1588,48 +1585,48 @@ the program. RESTORE <id> locates the line marked <id>: in the
 program and moves the DATA pointer to the first DATA line after
 the mentioned line.
 
-#### Example
+### Example
 
 ```monobasic
 RESTORE
 RESTORE aap
 ```
 				
-### RETRY
+## RETRY
 
 The RETRY statement retries a TRAP part. See TRAP.
 
-### RETURN
+## RETURN
 
 With the RETURN statement the processing of a called PROCedure
 or FUNCtion ends and control is returned to the caller. See
 PROC.
 
-### RUN
+## RUN
 
 load and execute a program from an external file (RUN
 statement).
 
-#### General syntax
+### General syntax
 
 ```monobasic
 RUN
 RUN <stringexp>
 ```
 				
-#### Example
+### Example
 
 ```monobasic
 RUN
 RUN prog$+".sq"
 ```
 
-### SAVE
+## SAVE
 
 SAVE is used to store the current OpenComal program in memory to
 an external file.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 SAVE "filename"
@@ -1641,7 +1638,7 @@ used.  The format of the SAVEd file is highly implementation
 dependent and can't be LOADed by a different OpenComal
 implementation.
 
-### SELECT OUTPUT
+## SELECT OUTPUT
 
 The SELECT OUTPUT statement specifies that all output from the
 running program (PRINT etc.) should be written to a file instead
@@ -1657,7 +1654,7 @@ screen again by specifying an empty string as filename.
 A standard destination location is "ds:", Data Screen, which
 returns to the default.
 
-#### Example
+### Example
 
 ```monobasic
 SELECT OUTPUT ""
@@ -1665,7 +1662,7 @@ SELECT OUTPUT "filenout"
 SELECT OUTPUT "ds:"
 ```
 
-### SELECT INPUT
+## SELECT INPUT
 
 The SELECT INPUT statement specifies that all input into the
 running program (INPUT etc.) should be read from a file instead
@@ -1677,32 +1674,32 @@ The file with the specified name is opened and all subsequent
 INPUT statements read data from the file. Input is directed from
 the keyboard again by specifying an empty string as filename.
 
-#### Example
+### Example
 
 ```monobasic
 SELECT INPUT "data.in"
 SELECT INPUT ""
 ```
 
-### SCAN
+## SCAN
 
 The SCAN command invokes the OpenComal pre-RUN program checks
 without running the program if it is correct. Any program
 (structure) errors are reported.
 
-### STATIC
+## STATIC
 
 The STATIC keyword is used in the definition of EXTERNAL
 routines. It signifies that the called procedure or function
 should be kept in memory upon return. See PROC.
 
-### SYS
+## SYS
 
 The SYS statement, SYS() and SYS$() functions have been made available
 as methods to gain access to non-standard extensions of OpenComal in a
 specific implementation.
 
-#### General syntax
+### General syntax
 
 |		|		|
 | ----------	| -----------	|
@@ -1722,7 +1719,7 @@ extensions part of OpenComal:
 
 |		|		|
 | ----------	| -----------	|
-| `SYS <flag>,on|off`	| Set internal flag	|
+| `SYS <flag>,on\|off`	| Set internal flag	|
 | `SYS(<flag>)`	| Return status of internal flag	|
 | `SYS$(<flag>)`	| Return status of internal flag	|
 | `SYS(version)`	| Returns OpenComal version no.	|
@@ -1749,13 +1746,13 @@ interpreter's memory usage from within a Comal program. SYS(now) gives
 the current time of the system in seconds since the epoch (midnight on 
 1st january 1970).
 
-### STEP
+## STEP
 
 The STEP clause is used to specify the value with which a FOR
 loop variable should be incremented (TO) or decremented
 (DOWNTO). See FOR.
 
-### SPC$
+## SPC$
 
 *General syntax*: `SPC$(<numexp>)`
 
@@ -1764,9 +1761,9 @@ of spaces.
 
 *Example*: `a$:=SPC$(16)`
 
-### STOP
+## STOP
 
-#### General syntax
+### General syntax
 
 ```monobasic
 STOP
@@ -1781,7 +1778,7 @@ is evaluated and printed when the program stops. Come to think of it,
 you can get the OpenComal interpreter to loop in infinite recursion when
 using "STOP f" in a FUNCtion 'f'. You don't want to do this...
 
-### TAB
+## TAB
 
 Prints spaces up to the column specified.
 
@@ -1792,16 +1789,16 @@ on the next line. TAB is always part of a PRINT statement.
 
 *Example*: `PRINT TAB(col),name$`
 
-### THEN
+## THEN
 
 Specifies the statement(s) that should be executed if the
 expression of an IF statement evaluates to TRUE. See IF.
 
-### TO
+## TO
 
 Cosmetic keyword in FOR statements
 
-### TRACE
+## TRACE
 
 The TRACE statement can be used to switch OpenComal program
 tracing on and off. When tracing is ON each line is listed
@@ -1809,7 +1806,7 @@ before it is executed.
 
 *General syntax*: `TRACE on|off`
 
-### TRAP
+## TRAP
 
 The TRAP keyword plays a role in two kinds of statements: The
 TRAP ESC statement to switch escape processing on and off, and
@@ -1817,7 +1814,7 @@ the TRAP/HANDLER/ENDTRAP statement to catch all kinds of program
 errors.  The TRAP statement signifies the beginning of an error
 trapping program structure:
 
-#### General syntax
+### General syntax
 
 ```monobasic
 TRAP ESC[-|+]
@@ -1846,7 +1843,7 @@ If the HANDLER part contains a RETRY statement, the execution of the
 HANDLER part is terminated and control is passed back to the statement
 following the TRAP.
 
-#### Example
+### Example
 
 ```monobasic
 TRAP ESC-
@@ -1863,12 +1860,12 @@ HANDLER
 ENDTRAP
 ```
 				
-### UNIT and UNIT$
+## UNIT and UNIT$
 
 The UNIT statement sets the current disk drive of the Comal interpreter.
 The UNIT$ returns the currently selected UNIT.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 UNIT <stringexp>
@@ -1879,34 +1876,34 @@ The exact implementation depends on the operating system. For instance
 under Linux, the UNIT statement does nothing whereas the UNIT$ function
 always returns "C:".
 
-#### Example
+### Example
 
 ```monobasic
 UNIT "l:"
 PRINT UNIT$
 ```
 
-### UNTIL
+## UNTIL
 
 The UNTIL statement marks the end of a REPEAT/UNTIL loop. See REPEAT.
 
-### USING
+## USING
 
 The USING clause of PRINT allows the formatted printing of
 numeric values. See PRINT.
 
-### WHEN
+## WHEN
 
 The WHEN statement is used to specify the selection criteria in
 an n-way selection CASE. See CASE.
 
-### WHILE
+## WHILE
 
 WHILE signifies the beginning of a WHILE/ENDWHILE loop: an
 interation of OpenComal statements with a test at the beginning of
 the iteration.
 
-#### General syntax
+### General syntax
 
 ```monobasic
 WHILE <exp> DO
@@ -1923,7 +1920,7 @@ the `<exp>` is TRUE. If the `<exp>` evaluates to FALSE at the
 execution of the WHILE, control is transferred to the statement
 after the ENDWHILE.
 
-#### Example
+### Example
 
 ```monobasic
 WHILE a<>0 DO INPUT "Enter number neq 0: ":a
@@ -1935,7 +1932,7 @@ WHILE keuze<>0 DO
 ENDWHILE
 ```
 
-### WRITE
+## WRITE
 
 WRITE writes variables to previously opened external files.
 
@@ -1944,14 +1941,14 @@ WRITE writes variables to previously opened external files.
 WRITE FILE operates just like PRINT FILE with this difference
 that WRITE FILE can be used to write complete arrays to a file.
 
-#### Example
+### Example
 
 ```monobasic
 WRITE FILE t: a, b$, c#
 WRITE FILE 1,1: root#
 ```
 
-### ZONE
+## ZONE
 
 Sets the zone to the number specified.
 
@@ -1968,14 +1965,14 @@ cursor remains where it is (null separator).
 
 *Example*: `ZONE 5`
 
-### `<id>`:
+## `<id>`:
 
 The `<id>`: statement has no execution behaviour but simply marks
 a program line for reference by RESTORE. In this way a self
 documenting, non-line number dependent program line reference is
 possible.
 
-#### Example
+### Example
 
 ```monobasic
   10 RESTORE aap
@@ -1983,7 +1980,7 @@ possible.
 1202 DATA 1,4,9,16,25,36
 ```
 
-### Procedure call
+## Procedure call
 
 The procedure call statement is used to call OpenComal defined PROCedures.
 
@@ -1996,7 +1993,7 @@ The procedures parameters should be enclosed in parenthesis. A
 procedure with no parameters may not specify an empty parameter
 list like ().
 
-#### Example
+### Example
 
 ```monobasic
 menu("Main menu",1)
@@ -2022,7 +2019,7 @@ imaginable for OpenComal. However, beauty has been discarded in
 favour of ease of processing and the limits an LALR(1) parser
 generator like YACC imposes.
 
-## The Grammar
+# The Grammar
 
 ```yacc
 a_comal_line	:	comal_line eolnSYM
