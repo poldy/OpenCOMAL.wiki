@@ -44,7 +44,7 @@ OpenComal now depends on the wide variant of ncurses, so substitute libncursesw5
 
 - Install the "readline" package from Homebrew.
 - Then run "make OPSYS=macos".
-- Then run "make install PREFIX=$HOME" (or wherever).
+- Then run "make install OPSYS=macos PREFIX=$HOME" (or wherever).
 - This was tested on "High Sierra".
 
 ## Hacking
