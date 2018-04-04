@@ -6,7 +6,6 @@ Date: 		Sat Jan  4 11:50:09 CET 2003
 
 # TODO
 - Document the array rvalue stuff that changed in 0.2.5-pre3
-- Document CHDIR, MKDIR, RMDIR, and INKEY$
 
 # Intro Info
 
@@ -331,6 +330,7 @@ Takes numeric argument(s), returns string:
 | ----------	| ----------	|
 | CHR$		| returns string containing of 1 character, the character whose position in the systems collating sequence is specified by the numeric argument.	|
 | GET$		| the number of characters specified by the second argument from the file specified by the first argument. The file must previously have been opened as a read type file. If the end of file is reached before the specified number of characters are retrieved, only those retrieved prior to EOF will be returned (there is no padding of spaces and no error occurs unless you attempt to read from the file again).	|
+| INKEY$	| wait and return the key pressed. If argument is -1 then wait is infinite; if 0 or not supplied at all there is no delay; if a number <= 25 delay for that many seconds.	|
 | STR$		| Returns string representation of numeric argument	|
 
 Takes string argument, returns string:
@@ -380,6 +380,11 @@ Command facilitate the input of program lines:
 The AUTO command generates line numbers as is specified by
 `<start>` and `<increment>`. The program lines can immediately be
 input.
+
+## BYE
+
+The BYE command ends the OpenComal interpreter. Control is
+usually passed to the calling environment.
 
 ## CASE
 
@@ -433,6 +438,14 @@ not be present.
 160   //
 170 ENDFOR
 ```
+
+## CHDIR
+
+Change the current directory.
+
+*General syntax*: `CHDIR <dir>`
+
+*Example*: `CHDIR "/tmp"`
 
 ## CLOSE
 
@@ -573,7 +586,7 @@ be specified. If no lower bound is specified it defaults to 1.
 DIM a$ OF 4, b$ OF 6
 DIM matrix(8,9), reeks(-100:100)
 DIM naam$(2:6,-1:1) OF 56
-````
+```
 			
 ## DIR and DIR$
 
@@ -1041,6 +1054,14 @@ EXIT transfers control to the statement after the ENDLOOP of the
 nearest enclosing LOOP. EXIT itself may be nested inside other
 IF's, REPEAT's, WHILE's etc.
 
+## MKDIR
+
+The MKDIR statement creates the directory named as an operand.
+
+*General syntax*: `MKDIR <dir>`
+
+*Example*: `MKDIR "/tmp/comal"`
+
 ## NAME
 
 The NAME keyword is used to specify pass-by-name parameter
@@ -1143,6 +1164,18 @@ OPEN FILE 1,"aap",READ
 OPEN FILE 2,filename$,RANDOM 40 READ ONLY
 ```
 
+## OTHERWISE
+
+The OTHERWISE clause is used to specify the start of the OpenComal
+program lines that should be executed if no WHEN-clause of a
+CASE statement can be activated. See CASE.
+
+## PAGE
+
+The PAGE statement usually clears the screen. However, because
+PAGE is entirely executed by the system dependent module no
+exact definition can be given.
+
 ## PASS
 
 With the PASS statement the programmer can send commands to the
@@ -1160,18 +1193,6 @@ PASS "ls >dir.dir"
 PASS "rm "+file$
 PASS "Z EOD"
 ```
-
-## OTHERWISE
-
-The OTHERWISE clause is used to specify the start of the OpenComal
-program lines that should be executed if no WHEN-clause of a
-CASE statement can be activated. See CASE.
-
-## PAGE
-
-The PAGE statement usually clears the screen. However, because
-PAGE is entirely executed by the system dependent module no
-exact definition can be given.
 
 ## PRINT
 
@@ -1435,11 +1456,6 @@ calls a static external routine, the program code of the static
 routine is removed from memory upon removal of the calling
 dynamic external.
 
-## BYE
-
-The BYE command ends the OpenComal interpreter. Control is
-usually passed to the calling environment.
-
 ## RANDOM
 
 The RANDOM keyword is used to specify that the file to be OPENed
@@ -1598,6 +1614,15 @@ The RETRY statement retries a TRAP part. See TRAP.
 With the RETURN statement the processing of a called PROCedure
 or FUNCtion ends and control is returned to the caller. See
 PROC.
+
+## RMDIR
+
+The RMDIR statement removes the directory entry specified by the
+*directory* argument.
+
+*General syntax*: `RMDIR <dir>`
+
+*Example*: `RMDIR "/tmp/comal"`
 
 ## RUN
 
