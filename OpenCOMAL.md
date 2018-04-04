@@ -519,17 +519,21 @@ Suspend process execution for an interval measured in seconds.
 
 ## DELETE
 
-Synonym for DEL.
-
-## DEL
-
-The DEL keyword is used to delete program lines (DEL command)
-and to delete external files (DEL statement).
+The DELETE statement is used to delete external files.
 
 ### General Syntax
 
 ```monobasic
-DEL <stringexp>
+DELETE <stringexp>
+```
+
+## DEL
+
+The DEL command is used to delete program lines.
+
+### General Syntax
+
+```monobasic
 DEL <line range>
 ```
 			
@@ -1082,7 +1086,7 @@ access is possible to the file:
 The user specified file number is the file's identification
 within the program. Ideally all OPEN files should be CLOSEd as
 well, however, OpenComal closes open files when nescessary (e.g.,
-at QUIT, NEW, RUN).
+at BYE, NEW, RUN).
 
 Random files are files which are logically segmented into
 records with a fixed and pre-determined record length. This
@@ -1139,24 +1143,22 @@ OPEN FILE 1,"aap",READ
 OPEN FILE 2,filename$,RANDOM 40 READ ONLY
 ```
 
-## OS, PASS
+## PASS
 
-With the OS statement the programmer can send commands to the
-host operating system. PASS is an alias for OS (from UniComal?)
+With the PASS statement the programmer can send commands to the
+host operating system.
 
-*General syntax*: `OS <stringexp>`
+*General syntax*: `PASS <stringexp>`
 
 OpenComal does not process the command in any way but passes it on
-to the operating system. On DOS/Windows systems providing an empty
-string spawns an operating system subshell (if you can call COMMAND.COM
-or CMD.EXE a "shell", that is :-)
+to the operating system.
 
 ### Example
 
 ```monobasic
-OS "dir >dir.dir"
-OS "format "+disk$+":"
-OS "Z EOD"
+PASS "ls >dir.dir"
+PASS "rm "+file$
+PASS "Z EOD"
 ```
 
 ## OTHERWISE
@@ -1433,11 +1435,10 @@ calls a static external routine, the program code of the static
 routine is removed from memory upon removal of the calling
 dynamic external.
 
-## QUIT, BYE
+## BYE
 
-The QUIT command ends the OpenComal interpreter. Control is
-usually passed to the calling environment. BYE is an alias for
-QUIT (from Common COMAL).
+The BYE command ends the OpenComal interpreter. Control is
+usually passed to the calling environment.
 
 ## RANDOM
 
@@ -1499,10 +1500,6 @@ OPEN.
 
 The REF keyword is used to specify pass-by-reference parameter
 passing.  See PROC.
-
-## RENUMBER
-
-Synonym for RENUM.
 
 ## RENUM
 
