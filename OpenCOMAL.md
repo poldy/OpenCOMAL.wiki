@@ -330,7 +330,7 @@ Takes numeric argument(s), returns string:
 | ----------	| ----------	|
 | CHR$		| returns string containing of 1 character, the character whose position in the systems collating sequence is specified by the numeric argument.	|
 | GET$		| the number of characters specified by the second argument from the file specified by the first argument. The file must previously have been opened as a read type file. If the end of file is reached before the specified number of characters are retrieved, only those retrieved prior to EOF will be returned (there is no padding of spaces and no error occurs unless you attempt to read from the file again).	|
-| INKEY$	| wait and return the key pressed. If argument is -1 then wait is infinite; if 0 or not supplied at all there is no delay; if a number <= 25 delay for that many seconds.	|
+| INKEY$	| wait and return the key pressed. If argument is -1 or not specified then wait is infinite; if 0 there is no delay; if a number <= 25 delay for that many seconds.	|
 | STR$		| Returns string representation of numeric argument	|
 
 Takes string argument, returns string:
