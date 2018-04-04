@@ -1,5 +1,5 @@
-Version:	0.2.7-pre1  
-Date: 		Sat Jan  4 11:50:09 CET 2003
+Version:	0.3.0  
+Date: 		Wed  4 Apr 2018 23:13:33 IST  
 
 # ALSO SEE
 - whitepaper1.txt for information on STATIC and MODULES
