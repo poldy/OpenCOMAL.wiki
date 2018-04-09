@@ -34,7 +34,7 @@ defined entry points.
 The author can be contacted at:
 
 Jos Visser  
-<josv@osp.nl>  
+\<josv@osp.nl\>  
 http://www.josvisser.nl/opencomal
 
 # What is Comal
@@ -138,8 +138,8 @@ view of the structure of the program.
 
 Before execution (RUN) of a program, it is SCANned for errors
 such as incorrect program structure use (e.g. LOOP not closed
-with ENDLOOP, IMPORT not from within a PROC or FUNC, RETURN
-<exp> within a PROC).  Only correct programs can be RUN.
+with ENDLOOP, IMPORT not from within a PROC or FUNC, `RETURN
+<exp>` within a PROC).  Only correct programs can be RUN.
 
 
 ## Variables
@@ -255,12 +255,12 @@ OpenComal knows three assignment operators:
 |		|		|
 | ----------	| ----------	|
 | :=		| simple assignment (may be entered as =)	|
-| :+		| adds the <exp> to the current value of <lvalue>	|
-| :-		| subtracts <exp> from the <lvalue>	|
+| :+		| adds the `<exp>` to the current value of `<lvalue>`	|
+| :-		| subtracts `<exp>` from the `<lvalue>`	|
 
-When assigning to a string lvalue the <exp> string is truncated
+When assigning to a string lvalue the `<exp>` string is truncated
 as is nescessary for the DIMensioned string length. When
-assigning to a substring the <exp> string is truncated or padded
+assigning to a substring the `<exp>` string is truncated or padded
 with spaces as is required for the substring.
 
 Multiple assignments can be specified on 1 program line,
@@ -1122,8 +1122,8 @@ Actions on random files require a record number to be specified:
 
     FILE <exp>,<exp>
 		
-The first <exp> specifies the file number by which a file has
-been opened. The second <exp> specifies the random record
+The first `<exp>` specifies the file number by which a file has
+been opened. The second `<exp>` specifies the random record
 number.
 
 Random record sizes should be carefully calculated beforehand.
@@ -1594,7 +1594,7 @@ RESTORE <id>
 ```
 				
 Plain RESTORE moves the DATA pointer to the first DATA line in
-the program. RESTORE <id> locates the line marked <id>: in the
+the program. `RESTORE <id>` locates the line marked `<id>:` in the
 program and moves the DATA pointer to the first DATA line after
 the mentioned line.
 
