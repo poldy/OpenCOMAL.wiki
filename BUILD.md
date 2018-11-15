@@ -51,10 +51,7 @@ OpenComal now depends on the wide variant of ncurses, so substitute libncursesw5
 
 The following build system features are intended for maintainers only.
 
-For development I usually compile with a C++ compiler (for the stricter checking) instead.
-You can do this by passing make a REALCC=c++ argument.
-
-Passing make DEBUG=1 will also enable the debug logs (note that these also need a -d command-line option) and assertions.
+Passing make DEBUG=1 will enable extra debug checks. Note that debug logging needs a -d command-line option.
 
 I also ran cppcheck, a static analyser, on the source code.
 The command line I used was `cppcheck --enable=all --std=c11 --std=posix .`.
